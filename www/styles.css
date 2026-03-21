@@ -1,0 +1,214 @@
+:root {
+  --primario: #00e0f0;
+  --acento: #008b98;
+  --detalle: #f8fafc;
+  --texto: #f8fafc;
+  --fondo-principal: #0a1416;
+  --fondo-secundario: rgba(0, 224, 240, 0.05); /* very dark subtle cyan tint */
+}
+
+body {
+  height: 100%;
+  background-color: var(--fondo-principal) !important;
+  color: var(--texto) !important;
+}
+
+nav {
+  display: flex;
+  flex-direction: row;
+}
+
+.contenedor-principal {
+  padding: 0px;
+  box-shadow: 0px 4px 20px rgba(0, 224, 240, 0.15);
+  border: 1px solid rgba(0, 224, 240, 0.2);
+  background-color: var(--fondo-secundario);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.contenedor-principal > h2 {
+  background: linear-gradient(200deg, var(--acento), var(--primario));
+  color: var(--fondo-principal);
+  border-radius: 9px 9px 0px 0px;
+  margin: 0px;
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.contenedor-secundario {
+  display: flex;
+  flex-direction: row;
+}
+
+.contenedor-elementos {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border-right: 1px solid rgba(0, 224, 240, 0.2);
+  align-items: center;
+  margin: 10px;
+}
+
+.contenedor-elementos:last-child {
+  border-right: none;
+}
+
+.contenedor-pdfs {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10px;
+  justify-content: space-around;
+}
+
+.contenedor-pdfs-vista-previa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px;
+  background-color: var(--fondo-principal);
+  border: 1px solid rgba(0, 224, 240, 0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+.contenedor-pdfs-vista-previa > p {
+  background: var(--primario);
+  color: var(--fondo-principal);
+  margin: 0px;
+  padding: 8px;
+  width: 100%;
+  text-align: center;
+  font-weight: bold;
+}
+
+.vista-previa {
+  display: flex;
+  flex-direction: row;
+  padding: 20px;
+}
+
+.vista-previa > div > img {
+  height: 200px;
+  border-radius: 5px;
+  box-shadow: 0px 0px 10px rgba(0, 224, 240, 0.2);
+}
+
+.modal-content {
+  border-radius: 10px;
+  background-color: var(--fondo-principal) !important;
+  color: var(--texto) !important;
+  border: 1px solid var(--primario);
+  box-shadow: 0px 4px 20px rgba(0, 224, 240, 0.2);
+}
+
+.modal-header {
+  background: linear-gradient(200deg, var(--acento), var(--primario));
+  color: var(--fondo-principal);
+  border-radius: 9px 9px 0px 0px;
+  margin: 0px;
+  padding: 15px;
+  text-align: center;
+  border-bottom: none;
+}
+
+.modal-body {
+  text-align: center;
+  padding: 20px;
+}
+
+.modal-footer {
+  text-align: center;
+  border-top: 1px solid rgba(0, 224, 240, 0.2);
+}
+
+.form-control {
+  color: var(--fondo-principal) !important;
+  background: var(--primario) !important;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+}
+
+.form-control::placeholder {
+  color: var(--fondo-principal) !important;
+  opacity: 0.7;
+  font-weight: bold;
+}
+
+/* Custom styles for file widget input text */
+.input-group .form-control {
+  background: var(--fondo-principal) !important;
+  color: var(--texto) !important;
+  border: 1px solid var(--primario) !important;
+}
+
+/* Estilos generales para todos los botones (incluyendo los generados por Shiny) y el botón Procesar */
+.btn, .button-64 {
+  align-items: center;
+  background: linear-gradient(135deg, var(--acento), var(--primario)) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 15px rgba(0, 224, 240, 0.3) !important;
+  color: var(--fondo-principal) !important; /* Texto oscuro para contrastar con el fondo brillante Neón */
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 800 !important;
+  justify-content: center;
+  padding: 12px 24px !important;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease !important;
+  display: inline-block;
+}
+
+.btn:hover, .button-64:hover {
+  outline: 0;
+  box-shadow: 0 8px 25px rgba(0, 224, 240, 0.6) !important;
+  color: var(--fondo-principal) !important;
+  transform: translateY(-2px);
+}
+
+.btn:active, .button-64:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 10px rgba(0, 224, 240, 0.4) !important;
+}
+
+@media (min-width: 768px) {
+  .button-64 {
+    font-size: 20px;
+    min-width: 196px;
+  }
+}
+
+/* Botones de la página de inicio */
+.btn-seleccionar {
+  background-color: var(--fondo-secundario) !important;
+  color: var(--texto) !important;
+  border: 2px solid var(--primario) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 15px rgba(0, 224, 240, 0.15) !important;
+  padding: 30px !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  height: 220px;
+  width: 220px;
+  cursor: pointer;
+  transition: all 0.3s ease !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  line-height: 1.2;
+}
+
+.btn-seleccionar:hover {
+  background-color: var(--primario) !important;
+  color: var(--fondo-principal) !important;
+  box-shadow: 0 10px 30px rgba(0, 224, 240, 0.5) !important;
+  transform: translateY(-8px);
+}
