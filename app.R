@@ -217,14 +217,14 @@ server <- function(input, output, session) {
       rutaWebInicio <- file.path("previsualizaciones", paste0(inicio, ".png"))
 
       # --- Creando PNG de la página de INICIO ---
-      pdf_convert(
+      suppressWarnings(pdf_convert(
         input$pdfPorDividir$datapath,
         format = "png",
         pages = inicio,
         filenames = nombreArchivoInicio,
         # Usar ruta de DISCO
         dpi = 72
-      )
+      ))
 
       # Inicializar las variables de la página 'fin' como NULL
       rutaWebFin <- NULL
@@ -237,14 +237,14 @@ server <- function(input, output, session) {
         rutaWebFin <- file.path("previsualizaciones", paste0(fin, ".png"))
 
         # --- Creando PNG de la página de FIN ---
-        pdf_convert(
+        suppressWarnings(pdf_convert(
           input$pdfPorDividir$datapath,
           format = "png",
           pages = fin,
           filenames = nombreArchivoFin,
           # Usar ruta de DISCO
           dpi = 72
-        )
+        ))
       }
 
       # --- Devolver el elemento UI para ESTA iteración ---
@@ -322,7 +322,7 @@ server <- function(input, output, session) {
       for (i in seq_along(archivos_generados)) {
         chunk_pdf <- archivos_generados[i]
         rotacion_i <- as.integer(input[[paste0("rotacion_chunk_", i)]])
-        if (!is.null(rotacion_i) && rotacion_i > 0) {
+        if (length(rotacion_i) > 0 && !is.na(rotacion_i) && rotacion_i > 0) {
           temp_rot <- file.path(pathPDFs, paste0("FreePDF_", i, "_rot.pdf"))
           qpdf::pdf_rotate_pages(chunk_pdf, pages = 1, angle = rotacion_i, output = temp_rot)
           file.rename(temp_rot, chunk_pdf)
@@ -339,7 +339,7 @@ server <- function(input, output, session) {
         pdf_subset(input$pdfPorDividir$datapath, pages = inicio:fin, output = chunk_pdf)
 
         rotacion_i <- as.integer(input[[paste0("rotacion_chunk_", i)]])
-        if (!is.null(rotacion_i) && rotacion_i > 0) {
+        if (length(rotacion_i) > 0 && !is.na(rotacion_i) && rotacion_i > 0) {
           temp_rot <- file.path(pathPDFs, paste0("FreePDF_", i, "_rot.pdf"))
           num_pages <- fin - inicio + 1
           qpdf::pdf_rotate_pages(chunk_pdf, pages = 1:num_pages, angle = rotacion_i, output = temp_rot)
@@ -460,13 +460,13 @@ server <- function(input, output, session) {
       nombreArchivoInicio <- file.path(pathRotarPNGs, paste0(i, ".png"))
       rutaWebInicio <- file.path("rotar_prev", paste0(i, ".png"))
 
-      pdf_convert(
+      suppressWarnings(pdf_convert(
         input$pdfsPorRotar$datapath[i],
         format = "png",
         pages = 1,
         filenames = nombreArchivoInicio,
         dpi = 72
-      )
+      ))
 
       nombreCorto <- input$pdfsPorRotar$name[i]
       if (nchar(nombreCorto) > 25) {
